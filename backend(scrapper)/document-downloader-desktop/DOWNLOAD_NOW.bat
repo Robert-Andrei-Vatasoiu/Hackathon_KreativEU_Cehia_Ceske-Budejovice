@@ -1,0 +1,3 @@
+@echo off
+echo Descarc PDF-urile de pe JSTOR...
+python download_jstor_direct.py

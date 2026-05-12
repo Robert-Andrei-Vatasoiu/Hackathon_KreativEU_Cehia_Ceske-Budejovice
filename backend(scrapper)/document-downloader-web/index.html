@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarcă Documente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📥 Descarcă Documente</h1>
+        </header>
+
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="urlInput" 
+                placeholder="Introdu link-ul documentului..."
+                autocomplete="off"
+            >
+            <button id="downloadBtn" onclick="downloadDocument()">Descarcă</button>
+        </div>
+
+        <div id="progressSection" class="progress-section hidden">
+            <p id="progressText">Descărcare: 0%</p>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="list-header">
+            <h2>Documente descărcate (<span id="count">0</span>)</h2>
+        </div>
+
+        <div id="downloadsList" class="downloads-list">
+            <p class="empty-text">Nu ai descărcat încă niciun document</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

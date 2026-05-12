@@ -1,0 +1,3 @@
+@echo off
+echo Deschid aplicatia Document Downloader...
+start index.html

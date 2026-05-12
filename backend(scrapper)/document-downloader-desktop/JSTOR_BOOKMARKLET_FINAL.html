@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>JSTOR Bookmarklet - Versiune Finală</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2196F3;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        .bookmarklet {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            cursor: move;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .bookmarklet:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        .step {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .big-arrow {
+            font-size: 40px;
+            text-align: center;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>📥 JSTOR PDF Downloader - VERSIUNE FINALĂ</h1>
+        
+        <div class="warning">
+            <strong>⚠️ IMPORTANT:</strong> Acest bookmarklet funcționează DOAR dacă ai acces la JSTOR (prin universitate sau cont). Fără acces, PDF-urile nu se vor descărca.
+        </div>
+
+        <h2>PASUL 1: Trage butonul în bara de bookmark-uri</h2>
+        <div style="text-align: center;">
+            <p><strong>Trage acest buton cu mouse-ul în bara de bookmark-uri:</strong></p>
+            <a href="javascript:(function(){var baseIds=['40947817','40947818','40947819','40947820','40947821','40947822','40947823','40947824','40947825','40947826','40947827','40947828','40947829','40947830','40947831','40947832','40947833','40947834','40947835'];var currentUrl=window.location.href;var collectionMatch=currentUrl.match(/stable\/(i\d+)/);if(collectionMatch){alert('Pagină de colecție detectată! Voi deschide toate PDF-urile.');var delay=3000;baseIds.forEach(function(id,index){setTimeout(function(){window.open('https://www.jstor.org/stable/pdf/'+id+'.pdf','_blank');},index*delay);});}else{var pdfs=[];var allLinks=document.querySelectorAll('a[href]');allLinks.forEach(function(link){var href=link.getAttribute('href');if(href&&href.includes('/stable/pdf/')){var fullUrl=href.startsWith('http')?href:'https://www.jstor.org'+href;if(!pdfs.includes(fullUrl)){pdfs.push(fullUrl);}}});if(pdfs.length===0){alert('Nu am găsit PDF-uri! Folosește pe pagina: https://www.jstor.org/stable/i40042652');}else{alert('Voi deschide '+pdfs.length+' PDF-uri!');pdfs.forEach(function(url,index){setTimeout(function(){window.open(url,'_blank');},index*3000);});}}})();" class="bookmarklet">
+                📥 JSTOR Auto Download
+            </a>
+            <p><small>💡 Dacă bara nu e vizibilă: <code>Ctrl+Shift+B</code></small></p>
+        </div>
+
+        <div class="big-arrow">⬇️</div>
+
+        <h2>PASUL 2: Folosește-l</h2>
+        <div class="step">
+            <strong>Opțiunea A - Pe pagina de colecție:</strong>
+            <ol>
+                <li>Mergi pe: <code>https://www.jstor.org/stable/i40042652</code></li>
+                <li>Loghează-te pe JSTOR (sau folosește accesul universității)</li>
+                <li>Click pe bookmarklet din bara de bookmark-uri</li>
+                <li>Toate cele 19 PDF-uri se vor deschide automat</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>Opțiunea B - Pe orice pagină JSTOR:</strong>
+            <ol>
+                <li>Mergi pe orice pagină JSTOR cu articole</li>
+                <li>Click pe bookmarklet</li>
+                <li>Va găsi și deschide toate PDF-urile de pe pagină</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>🔑 Trebuie să fii logat pe JSTOR!</strong><br>
+            Fără cont sau acces instituțional, PDF-urile nu se vor descărca chiar dacă se deschid tab-urile.
+        </div>
+
+        <h2>Ce face bookmarklet-ul?</h2>
+        <div class="step">
+            <ul>
+                <li>✅ Detectează automat dacă ești pe pagina de colecție</li>
+                <li>✅ Deschide toate cele 19 PDF-uri (câte unul la 3 secunde)</li>
+                <li>✅ Funcționează și pe alte pagini JSTOR</li>
+                <li>✅ Nu e detectat ca bot (rulează în browser-ul tău)</li>
+                <li>✅ Browser-ul descarcă automat PDF-urile</li>
+            </ul>
+        </div>
+
+        <h2>Probleme?</h2>
+        <div class="step">
+            <p><strong>Dacă nu funcționează:</strong></p>
+            <ul>
+                <li>Verifică că ești logat pe JSTOR</li>
+                <li>Verifică că ai acces la articole (prin universitate/cont)</li>
+                <li>Browser-ul poate întreba dacă vrei să deschizi multiple tab-uri - apasă "Permite"</li>
+                <li>Unele browsere blochează pop-up-uri - permite-le pentru jstor.org</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

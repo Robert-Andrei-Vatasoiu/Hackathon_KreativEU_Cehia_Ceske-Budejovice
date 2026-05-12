@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSTOR Auto Downloader - Bookmarklet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        .step {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+        .bookmarklet {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            cursor: move;
+        }
+        .bookmarklet:hover {
+            background: #45a049;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📥 JSTOR Auto Downloader - Bookmarklet</h1>
+        
+        <div class="success">
+            <strong>✅ Cel mai simplu mod de a descărca PDF-uri de pe JSTOR!</strong><br>
+            Nu necesită instalare, nu e detectat ca bot, funcționează instant.
+        </div>
+
+        <h2>Pasul 1: Trage butonul în bara de bookmark-uri</h2>
+        <div class="step">
+            <p>Trage acest buton în bara de bookmark-uri din Chrome (bara de sus cu favorite):</p>
+            <a href="javascript:(function(){function findPDFs(){var pdfs=document.querySelectorAll('a[href*=\'/stable/pdf/\']');if(pdfs.length===0){var hidden=document.querySelectorAll('.visuallyhidden a[href*=\'/stable/pdf/\']');if(hidden.length>0)pdfs=hidden;}return pdfs;}var pdfs=findPDFs();if(pdfs.length===0){alert('Aștept 2 secunde pentru încărcare...');setTimeout(function(){pdfs=findPDFs();if(pdfs.length===0){alert('Nu am găsit PDF-uri! Asigură-te că ești pe o pagină JSTOR cu articole.');}else{startDownload(pdfs);}},2000);}else{startDownload(pdfs);}function startDownload(pdfs){var delay=3000;alert('Voi deschide '+pdfs.length+' PDF-uri cu '+delay/1000+' secunde pauză.');var urls=[];pdfs.forEach(function(link){var url=link.href;if(url&&!urls.includes(url)){urls.push(url);}});urls.forEach(function(url,index){setTimeout(function(){window.open(url,'_blank');},index*delay);});}})();" class="bookmarklet">
+                📥 Descarcă JSTOR PDFs
+            </a>
+            <p><small>💡 Dacă bara de bookmark-uri nu e vizibilă, apasă <code>Ctrl+Shift+B</code></small></p>
+        </div>
+
+        <h2>Pasul 2: Folosește-l pe JSTOR</h2>
+        <div class="step">
+            <ol>
+                <li>Deschide pagina JSTOR cu colecția de articole (ex: <code>https://www.jstor.org/stable/i40042652</code>)</li>
+                <li>Apasă pe butonul <strong>"📥 Descarcă JSTOR PDFs"</strong> din bara de bookmark-uri</li>
+                <li>Vei vedea un mesaj cu câte PDF-uri a găsit</li>
+                <li>Apasă OK și toate PDF-urile se vor deschide automat în tab-uri noi</li>
+                <li>Browser-ul va descărca automat fiecare PDF</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong>
+            <ul>
+                <li>Asigură-te că ai acces la JSTOR (prin universitate sau cont)</li>
+                <li>Browser-ul poate întreba dacă vrei să descarci multiple fișiere - apasă "Permite"</li>
+                <li>PDF-urile se salvează în folderul Downloads</li>
+            </ul>
+        </div>
+
+        <h2>Cum funcționează?</h2>
+        <div class="step">
+            <p>Bookmarklet-ul:</p>
+            <ol>
+                <li>Caută toate linkurile PDF de pe pagină</li>
+                <li>Le deschide automat în tab-uri noi (câte unul la 3 secunde)</li>
+                <li>Browser-ul tău descarcă automat fiecare PDF</li>
+                <li>Nu folosește bot-uri, deci nu e detectat de JSTOR</li>
+            </ol>
+        </div>
+
+        <div class="success">
+            <strong>✅ Avantaje:</strong>
+            <ul>
+                <li>Fără instalare</li>
+                <li>Fără detecție ca bot</li>
+                <li>Funcționează instant</li>
+                <li>Un singur click pentru toate PDF-urile</li>
+                <li>Poți folosi pe orice pagină JSTOR</li>
+            </ul>
+        </div>
+
+        <h2>Alternative: Copiază linkurile</h2>
+        <div class="step">
+            <p>Dacă vrei să copiezi toate linkurile PDF în clipboard:</p>
+            <a href="javascript:(function(){var pdfs=document.querySelectorAll('a[href*=\'/stable/pdf/\']');if(pdfs.length===0){alert('Nu am găsit PDF-uri!');return;}var links=[];pdfs.forEach(function(link){links.push('https://www.jstor.org'+link.getAttribute('href'));});var text=links.join('\n');navigator.clipboard.writeText(text).then(function(){alert('Am copiat '+links.length+' linkuri în clipboard!');});})();" class="bookmarklet" style="background: #FF9800;">
+                📋 Copiază Linkuri PDF
+            </a>
+            <p>Apoi poți deschide linkurile manual sau cu un download manager.</p>
+        </div>
+    </div>
+</body>
+</html>

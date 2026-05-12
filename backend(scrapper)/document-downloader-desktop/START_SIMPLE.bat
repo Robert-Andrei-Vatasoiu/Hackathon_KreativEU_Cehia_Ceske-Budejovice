@@ -1,0 +1,3 @@
+@echo off
+echo Pornesc Document Downloader - Versiune Simplă...
+python simple_downloader.py
